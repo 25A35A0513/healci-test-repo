@@ -19,6 +19,6 @@ def calculate_restock_cost(items: List[InventoryItem], target_qty: int = 25) -> 
     for item in items:
         if item.quantity < target_qty:
             needed = target_qty - item.quantity
-            # Intentional cross-file bug: InventoryItem defines `unit_cost`, not `cost`
+            
             total += needed * item.cost
     return round(total, 2)
